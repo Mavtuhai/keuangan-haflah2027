@@ -190,7 +190,6 @@ function openForm(kind,ctx,old){
     else{
       const rn=$("#rn").value.trim();if(!rn)return fm.textContent="Rincian wajib diisi";
       if(!foto)return fm.textContent="Foto bukti wajib";
-      if(kind==="out"){const avail=saldo(ctx)+(old?old.jumlah:0);if(j>avail)return fm.textContent="Saldo kurang! Tersedia "+rp(avail)}
       const fname=`${$("#dt").value}_${kind==="in"?"Pemasukan":"Pengeluaran"}_${rn.replace(/[^\w]+/g,"-").slice(0,30)}_Rp${j}.jpg`;const data={dept:ctx,kind,date:$("#dt").value,rincian:rn,item:+$("#it").value,harga:+$("#hg").value,jumlah:j,foto,drive:{folder:"HSN 2026/"+NAME[ctx],file:fname},fotoLama:old&&old.foto!==foto?[...(old.fotoLama||[]),old.foto]:(old?.fotoLama||[]),by:me,ts:Date.now()};
       if(old){await upTx(old.id,data);await addLog("edit",ctx,`${old.rincian} ${rp(old.jumlah)} → ${rn} ${rp(j)}${old.foto!==foto?" (foto diganti)":""}`)}
       else{await W("tx",uid(),data);await addLog("tambah "+(kind==="in"?"pemasukan":"pengeluaran"),ctx,`${rn} ${rp(j)}`)}}
