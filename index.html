@@ -239,7 +239,7 @@ function buildLpj(nb){let n=0,ti=0,to=0;const T=[];
   DEPT.forEach(([k,nm])=>{let i=0,s=0;const rows=live().filter(x=>x.dept===k&&x.kind==="out").map(x=>{s+=x.jumlah;return[++i,x.rincian,x.item,x.harga,x.jumlah]});to+=s;T.push({name:"PENGELUARAN – "+nm,head:["No","Rincian","Item","Harga","Jumlah"],rows,total:["Jumlah "+nm,s]})});
   T.push({name:"TOTAL PENGELUARAN SELURUH DEPARTEMEN",head:["Keterangan","Jumlah"],rows:[],total:["Total Pengeluaran",to]});
   T.push({name:"REKAPITULASI DANA",head:["Keterangan","Jumlah"],rows:[["Total Pemasukan",ti],["Total Pengeluaran",to]],total:["Sisa Keseluruhan",ti-to]});
-  return{title:"Laporan Pertanggungjawaban Keuangan Haflah 2027",file:"LPJ_Haflah_2027",tables:T,nb}}
+  return{title:"Laporan Pertanggungjawaban Keuangan Haflah 2027",file:"Keuangan_Haflah_2027",tables:T,nb}}
 function buildRab(d){let n=0,t=0;const rows=RB.filter(x=>x.dept===d&&!x.del).map(x=>{t+=x.jumlah;return[++n,x.rincian,x.item,x.harga,x.jumlah]});
   return{title:"Rencana Anggaran Biaya (RAB) "+NAME[d]+" – Haflah 2027",file:NAME[d].replace(/ /g,"_")+"_RAB",tables:[{head:["No","Rincian","Item","Harga","Jumlah"],rows,total:["Total",t]}],nb:""}}
 function buildRabAll(nb){const T=[],rk=[];let all=0;
@@ -259,7 +259,7 @@ function mk(D,f){
   return["doc",new Blob(["\ufeff"+h],{type:"application/msword"})]}
 function exportModal(x){
   const lpj=x==="lpj"||x==="rab-all",m=document.createElement("div");m.className="modal";
-  m.innerHTML=`<div><h2>${x==="lpj"?"Ekspor LPJ (format halaman 21–26)":x==="rab-all"?"Ekspor RAB (semua departemen)":x.startsWith("rab:")?"Ekspor RAB "+esc(NAME[x.split(":")[1]]):"Ekspor laporan "+esc(NAME[x.split(":")[1]])}</h2>${lpj?'<label>Catatan / NB (opsional)</label><input id="nb" placeholder="Contoh: Masih ada yang belum membayar iuran">':""}<div class="msg" id="em"></div>
+  m.innerHTML=`<div><h2>${x==="lpj"?"Ekspor File":x==="rab-all"?"Ekspor RAB (semua departemen)":x.startsWith("rab:")?"Ekspor RAB "+esc(NAME[x.split(":")[1]]):"Ekspor laporan "+esc(NAME[x.split(":")[1]])}</h2>${lpj?'<label>Catatan / NB (opsional)</label><input id="nb" placeholder="Contoh: Masih ada yang belum membayar iuran">':""}<div class="msg" id="em"></div>
   <div class="row" style="flex-wrap:wrap">${[["xlsx","Excel"],["pdf","PDF"],["doc","Word"],["csv","CSV"]].map(f=>`<button data-f="${f[0]}" style="min-width:45%;margin-bottom:8px">${f[1]}</button>`).join("")}</div><button class="g" id="cx" style="width:100%">Tutup</button></div>`;
   document.body.appendChild(m);$("#cx").onclick=()=>{m.remove();render()};
   m.querySelectorAll("[data-f]").forEach(b=>b.onclick=async()=>{try{const nbv=($("#nb")?.value||"").trim(),D=x==="lpj"?buildLpj(nbv):x==="rab-all"?buildRabAll(nbv):x.startsWith("rab:")?buildRab(x.split(":")[1]):buildDept(x.split(":")[1]);const[ext,blob]=mk(D,b.dataset.f),dl=BDL;await dl.save({filename:D.file+"."+ext,data:blob});$("#em").style.color="var(--pr)";$("#em").textContent="Diunduh: "+D.file+"."+ext}catch(e){$("#em").style.color="var(--rd)";$("#em").textContent=String(e?.message||e)}})}
