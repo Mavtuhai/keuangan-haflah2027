@@ -160,7 +160,7 @@ function adminView(){
   if(view==="log"){const f=LOG.filter(x=>fdept==="all"||x.dept===fdept);return `<h2 class="sec ttl">Log aktivitas</h2><div class="card"><label>Filter departemen</label><select id="fd"><option value="all">Semua</option>${ACC.map(a=>`<option value="${a[0]}" ${fdept===a[0]?"selected":""}>${a[1]}</option>`).join("")}</select></div><div class="card">${logRows(f)}</div>`}
   return `<div class="hero ${su<0?"neg":""}"><div class="lb">Saldo Utama</div><div class="amt">${rp(su)}</div><div class="row"><button data-n="adm-in">${I.add} Pemasukan</button><button class="g" data-n="tf">${I.tf} Transfer</button></div></div>
   <h2 class="sec ttl">Ringkasan</h2><div class="card"><div class="stats"><div><small>Pemasukan</small><b>${rp(inc)}</b></div><div><small>Pengeluaran</small><b>${rp(tot)}</b></div><div><small>Sisa</small><b class="${inc-tot<0?"neg":""}">${rp(inc-tot)}</b></div></div></div>
-  <h2 class="sec ttl">Departemen</h2><div class="card">${DEPT.map(d=>{const v=saldo(d[0]);return `<div class="li" data-o="${d[0]}"><div class="av">${d[1].replace("Sie ","")[0]}</div><div class="grow">${d[1]}</div><b class="${v<0?"neg":""}" style="font-weight:500">${rp(v)}</b><span style="color:var(--mu);display:flex">${I.chev}</span></div>`}).join("")}</div>`}
+  <h2 class="sec ttl">Departemen</h2><div class="card">${DEPT.map(d=>{const v=saldo(d[0]);return `<div class="li" data-o="${d[0]}"><div class="grow">${d[1]}</div><b class="${v<0?"neg":""}" style="font-weight:500">${rp(v)}</b><span style="color:var(--mu);display:flex">${I.chev}</span></div>`}).join("")}</div>`}
 function render(){
   const a=$("#app");if(!db)return;
   if(!ready){a.innerHTML='<div class="page" style="padding-top:64px">Memuat data…</div>';return}
